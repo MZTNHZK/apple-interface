@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地演示 · 奚仲通</title><meta name="description" content="使用虚构数据测试 JSON 处理逻辑">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="mobile.css"><script defer src="site.js"></script></head>
+<body id="top"><a href="#main" class="skip">跳到正文</a>
+<header><nav aria-label="主要导航"><a href="index.html" class="brand"><i class="mark" aria-hidden="true"></i>奚仲通</a>
+<div id="menu"><a href="card.html">校园卡</a><a href="shop.html">选购</a><a href="model.html">HZK View 3</a><a href="api.html">API 接入</a><a href="help.html">帮助中心</a></div>
+<div class="tools">
+<a href="search.html" aria-label="站内搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a href="download.html" class="btn">下载</a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="打开导航菜单">☰</button></div></nav></header>
+<main id="main">
+<section class="intro center">
+<div class="wrap "><span class="tag">本地演示</span><h1>在本地试一次。</h1><p>使用虚构的校园公告检查界面状态，无需账号或密钥。</p>
+<div class="actions"><a href="#run" class="btn">选择场景</a><a href="api.html" class="">查看接入要求 ›</a></div></div></section>
+<section class="gray">
+<div class="wrap split top">
+<div id="run"><h2>模拟响应。</h2><p>字段和状态由本页定义，不代表奚仲通正式接口。运行仅更新本页内容。</p><label>演示场景<select id="scenario"><option>读取示例公告</option><option>暂无公告</option><option>模拟服务不可用</option></select></label>
+<div class="actions"><button class="btn" id="execute">运行示例</button><button data-copy="json">复制 JSON</button></div><output class="status" id="hint"></output></div>
+<div><h3>本地 JSON</h3><pre id="json"></pre><p class="sub">所有样例都带有 mock 标记。无外部请求。</p></div></div></section>
+<section class="">
+<div class="wrap narrow">
+<div class="lead"><h2>换到真实环境之前。</h2><p>核对正式字段、权限、超时和错误处理。将私密凭据保留在服务端。</p>
+<div class="actions"><a href="api.html#apply" class="btn">生成申请</a><a href="https://xizhongtongapi.mysxl.cn/" class="">前往平台 ›</a></div></div></div></section></main>
+<div role="status" id="toast" hidden></div><footer>
+<div class="foot">
+<div><a href="index.html" class="brand"><i class="mark" aria-hidden="true"></i>奚仲通</a><p>校园卡与校园应用</p></div>
+<div><b>产品</b><a href="card.html" class="">校园卡</a><a href="app.html" class="">客户端</a><a href="model.html" class="">HZK View 3</a></div>
+<div><b>选购</b><a href="shop.html" class="">选购</a><a href="devices.html" class="">适配机型</a><a href="compare.html" class="">方案对比</a></div>
+<div><b>开发者</b><a href="api.html" class="">API 接入</a><a href="sandbox.html" class="">本地演示</a><a href="download.html" class="">下载中心</a></div>
+<div><b>服务与团队</b><a href="help.html" class="">帮助中心</a><a href="contact.html" class="">联系我们</a><a href="about.html" class="">关于我们</a><a href="news.html" class="">团队动态</a></div></div>
+<div class="base wrap"><span>© 2016–2026 Yresr &amp; MZTN 第三视界™</span><a href="https://xizhongtong.mysxl.cn/" class="">奚仲通原站 ↗</a><a href="https://mztnhzk.github.io/xzt/" class="">国际版 ↗</a><a href="#top" class="">回到顶部 ↑</a></div></footer></body></html>

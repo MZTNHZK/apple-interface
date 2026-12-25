@@ -1,46 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>奚仲通｜校园卡与客户端</title>
-<meta name="description" content="了解奚仲通校园卡、HZK View 3 和适配机型，下载奚仲通 3.0 内测客户端，阅读团队文章。">
-<style>
-*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;color:#191b20;background:#f5f5f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-a{color:#065ecb;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,summary:focus-visible{outline:3px solid #ed8800;outline-offset:5px}
-header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(22px);z-index:5}nav,article,footer{width:min(1100px,90%);margin:auto}
-nav,.brand,.actions,footer,.links{display:flex;align-items:center;gap:26px}nav{height:60px;font-size:14px}nav a{color:inherit}.brand{gap:8px;margin-right:auto;font-weight:700;font-size:20px}
-.mark{display:inline-block;width:29px;height:29px;background:linear-gradient(145deg,#42d4ff,#0044e5);border-radius:9px;position:relative}
-.mark:before,.mark:after{content:"";position:absolute;background:white;inset:5px 12px;transform:skew(-32deg);border-radius:5px}.mark:after{transform:skew(32deg);opacity:.82}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;padding:11px 24px;background:#0066d4;color:white;font-weight:500}.btn:hover{background:#0059bc;text-decoration:none}nav .btn{padding:5px 17px}
-.hero{text-align:center;color:white;padding:clamp(50px,6vw,86px) 12px 26px;background:radial-gradient(ellipse 65% 48% at 50% 76%,#1958b3 0%,#0a2149 51%,transparent 92%),#030711;overflow:hidden}
-h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.22;letter-spacing:-.035em}h1{font-size:clamp(44px,6vw,83px);margin:8px 0 12px}.hero>p{font-size:clamp(18px,2vw,25px);color:#d9e4fa}.eyebrow{color:#79c7ff;font-weight:600;letter-spacing:.16em;font-size:13px}
-.actions{justify-content:center;margin:25px 0 0;gap:16px}.hero .btn{background:#1378ed}.hero .btn:hover{background:#085dbf}.hero .ghost{background:transparent;border:1px solid #72bbff;color:#92d1ff}
-figure{margin:52px auto 0;width:min(740px,86vw);font-size:min(1vw,8.6px)}
-.device{position:relative;transform:rotate(-5deg);background:linear-gradient(155deg,#495160,#f8fdff 14%,#606c82 35%,#c4cfdf 66%,#48526a 85%,white);padding:.6em;border-radius:6.6em;box-shadow:0 .9em .2em #364057,0 1.2em .2em #12192b,0 4em 6em #0008}
-.screen{position:relative;aspect-ratio:2.12;background:#122064;border:1.1em solid #070910;border-radius:6.1em;overflow:hidden;text-align:left}
-.screen svg{position:absolute;width:100%;height:100%}.screen:after{content:"";position:absolute;left:1.5%;top:48%;width:1.6em;height:1.6em;border-radius:50%;background:#080e19;box-shadow:inset 0 0 0 .4em black}
-.pass{position:absolute;inset:12% 8%;display:flex;flex-direction:column;align-items:start;line-height:1.3;text-shadow:0 2px 12px #08174e55}.pass strong{font-size:3em;letter-spacing:.06em}.pass span{font-size:1.6em;letter-spacing:.22em;margin-top:.5em}.pass b{margin-top:auto;font-size:4em}.pass i{position:absolute;right:0;top:0;font-size:3.4em;font-style:normal}
-figcaption{margin-top:5.5em;color:#b7c6e2;font-size:12px}
-article{padding:78px 0}h2{font-size:clamp(32px,4vw,52px)}.lead{color:#5c606b;font-size:19px;margin:14px 0 30px;max-width:710px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile,details{background:white;border-radius:26px;padding:34px}.tile b{display:block;color:#065ecb;font-size:clamp(28px,3.15vw,42px);letter-spacing:-.04em;line-height:1.25;margin-bottom:42px}
-h3{font-size:23px;margin-bottom:12px}.tile p,details p,.story p{color:#585e69}.tile a{display:inline-block;margin-top:16px}
-details{margin-top:16px;padding:22px 32px}summary{font-weight:600;cursor:pointer}details p{margin-top:12px}
-.download{text-align:center;background:linear-gradient(155deg,#e3f6ff,#f5f9ff 52%,#dce6ff);padding:74px 20px}.icon{width:84px;height:84px;border-radius:22px;box-shadow:0 16px 32px #206ddd30;margin-bottom:22px}.icon:after,.icon:before{inset:16px 35px}.download p{margin:15px 0;color:#404958}
-.story{display:block;padding:26px 0;border-bottom:1px solid #d4d7dd;color:inherit}.story:hover{color:#065ecb;text-decoration:none}.story:after{content:"↗";float:right;margin-top:-46px;font-size:24px}.story h3{margin:6px 38px 0 0}.story p{font-size:14px}#news h2{margin-bottom:16px}
-.links,footer{flex-wrap:wrap;font-size:14px;gap:18px}.links{margin-top:32px}footer{padding:24px 0 44px;border-top:1px solid #d4d7dd;color:#555e69}footer span{margin-right:auto}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.tile b{margin-bottom:18px}article{padding:52px 0}.links{gap:14px}.tile{padding:28px}nav{gap:16px}.brand{font-size:18px}nav .wide{display:none}.actions{font-size:15px}.btn{padding:10px 19px}figure{margin-top:43px}figcaption{margin-top:38px}.hero{padding-bottom:21px}.story h3{font-size:19px}.lead{font-size:17px}footer span{width:100%}}
-@media(max-width:410px){nav{gap:13px}nav .btn{padding:6px 12px}.brand{gap:5px}.mark:not(.icon){width:24px;height:24px}.mark:not(.icon):after,.mark:not(.icon):before{inset:4px 10px}.actions{gap:12px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.tile{transition:transform .25s,background .25s}.tile:hover,.btn:hover{transform:translateY(-3px)}.device{animation:rise .9s ease-out}@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(0)}}}
-</style></head>
-<body id="top">
-<header><nav aria-label="主要导航"><a class="brand" href="#top"><i class="mark"></i>奚仲通</a><a href="#card">校园卡</a><a href="#news">动态</a><a class="wide" href="https://xizhongtong.mysxl.cn/#_4">加入我们</a><a class="wide" href="https://mztnhzk.github.io/xzt/" lang="en">English</a><a class="btn" href="#download">下载</a></nav></header>
-<main>
-<section class="hero">
-<div class="eyebrow">XIZHONGTONG</div><h1>奚仲通校园卡</h1>
-<p>刷卡、联络、学习，一台就够。</p>
-<div class="actions"><a class="btn" href="#card">进一步了解</a><a class="btn ghost" href="https://xizhongtong.mysxl.cn/#_2">前往商店 ↗</a></div>
-<figure><div class="device"><div class="screen" aria-hidden="true">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 · 奚仲通</title><meta name="description" content="校园卡、客户端和开发者服务">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="mobile.css"><script defer src="site.js"></script></head>
+<body id="top"><a href="#main" class="skip">跳到正文</a>
+<header><nav aria-label="主要导航"><a href="index.html" class="brand"><i class="mark" aria-hidden="true"></i>奚仲通</a>
+<div id="menu"><a href="card.html">校园卡</a><a href="shop.html">选购</a><a href="model.html">HZK View 3</a><a href="api.html">API 接入</a><a href="help.html">帮助中心</a></div>
+<div class="tools">
+<a href="search.html" aria-label="站内搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a href="download.html" class="btn">下载</a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="打开导航菜单">☰</button></div></nav></header>
+<main id="main">
+<section class="hero dark center">
+<div class="wrap "><span class="tag">XIZHONGTONG</span><h1>奚仲通校园卡</h1><p>刷卡、联络、学习，一台就够。</p>
+<div class="actions"><a href="shop.html" class="btn">开始选购</a><a href="card.html" class="">了解更多 ›</a></div><figure>
+<div class="device" role="img" aria-label="横置的校园卡终端，屏幕上是蓝色山峦与月亮">
+<div class="screen" aria-hidden="true">
 <svg viewBox="0 0 840 400" preserveAspectRatio="none">
 <defs>
 <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#061546"/><stop offset=".6" stop-color="#2363dd"/><stop offset="1" stop-color="#91f2ff"/></linearGradient>
@@ -55,27 +28,31 @@ details{margin-top:16px;padding:22px 32px}summary{font-weight:600;cursor:pointer
 <path fill="url(#ink)" d="M0 271Q128 215 321 327T840 295V400H0Z"/>
 </svg>
 <div class="pass"><strong>奚仲通</strong><span>CAMPUS PASS</span><b>校园卡</b><i>◖ )))</i></div>
-</div></div><figcaption>校园卡终端设计示意图，实际外观因机型而异</figcaption></figure>
-</section>
-<article id="card">
-<h2>旧手机，新用途。</h2>
-<p class="lead">奚仲通基于安卓系统重新设计校园卡终端。刷卡时识别身份，需要时联系家人，学习中遇到问题，还能在设备上离线提问。</p>
-<div class="grid">
-<section class="tile"><b>NFC</b><h3>靠近，刷卡。</h3><p>系统在后台保持刷卡服务。原站公布的刷卡响应时间低于 300 毫秒。</p></section>
-<section class="tile"><b>50 Hz</b><h3>留意意外跌倒。</h3><p>传感器每秒采集 50 次运动数据，帮助识别跌倒迹象。检测结果仅供辅助判断。</p></section>
-<section class="tile"><b>HZK View 3</b><h3>离线也能问。</h3><p>模型直接在终端上运行，没有网络时也能使用问答功能。</p><a href="https://xizhongtong.mysxl.cn/blog/hzk-view-3">阅读技术报告 ↗</a></section>
-</div>
-<details><summary>哪些手机可以用作校园卡？</summary><p>原站列出的适配机型包括一加 5T、三星 S9、LG V30、红米 10A 和红米 9A。请先向客服确认具体设备版本和改造方式。</p></details>
-<details><summary>如何选购校园卡终端？</summary><p>前往<a href="https://xizhongtong.mysxl.cn/#_2">奚仲通原站商店</a>查看颜色、价格和预购状态。发货时间以商店最新说明为准。</p></details>
-</article>
-<section class="download" id="download"><i class="mark icon"></i>
-<h2>下载奚仲通</h2><p>客户端 3.0 内测版，适用于手机等便携设备。<br>校园卡终端系统 Xz.s OS 需另行获取。</p>
-<div class="actions"><a class="btn" href="https://1846691927.share.123pan.cn/123pan/0qsVTd-46FXH">前往 123 云盘下载 ↗</a><a href="https://work.weixin.qq.com/kfid/kfc88c2e65dad02bf74">联系客服 ↗</a></div>
-</section>
-<article id="news"><h2>团队动态</h2>
-<a class="story" href="https://xizhongtong.mysxl.cn/blog/hzk-view-3"><p>2026.08.30　技术报告</p><h3>关于 HZK View 3 模型说明</h3></a>
-<a class="story" href="https://xizhongtong.mysxl.cn/blog/yresr-mztn-xizhongtong"><p>2026.04.21　团队公告</p><h3>从社交痛点到功能创新，奚仲通的软件开发历程</h3></a>
-<div class="links"><a href="https://xizhongtong.mysxl.cn/#_3">全部文章 ↗</a><a href="https://xizhongtong.mysxl.cn/#_4">加入我们 ↗</a><a href="https://xizhongtongapi.mysxl.cn/">API 开放平台 ↗</a><a href="https://xizhongtong.mysxl.cn/#_6">更多相关链接 ↗</a><a href="https://mztnhzk.github.io/xzt/">国际版 ↗</a></div>
-</article></main>
-<footer><span>© 2016–2026 Yresr &amp; MZTN 第三视界™</span><a href="mailto:MZTNHZK@outlook.com">MZTNHZK@outlook.com</a><a href="https://xizhongtong.mysxl.cn/">原站</a><a href="#top">回到顶部 ↑</a></footer>
-</body></html>
+</div></div><figcaption>校园卡终端设计示意图，实际外观因机型而异</figcaption></figure></div></section>
+<section class="center">
+<div class="wrap ">
+<div class="lead"><h2>一天里的三件事。</h2><p>从到校刷卡，到离线查词。</p>
+<div class="actions"><a href="compare.html" class="btn">对比方案</a><a href="devices.html" class="">查询机型 ›</a></div></div>
+<div class="grid ">
+<div class="tile"><svg class="art" viewBox="0 0 294 154" role="img" aria-label="非接触卡片"><rect x="68" y="36" width="160" height="100" rx="17" fill="#292b31"/><rect x="57" y="18" width="160" height="100" rx="16" fill="#fcfcfd" stroke="#888"/><path d="M77 47h48M77 87h74M169 46q17 15 0 30m9-39q26 24 0 48m10-58q36 34 0 68" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/></svg><h3>刷卡识别</h3><p>靠近支持的读卡设备，完成身份识别。</p><a href="card.html" class="">了解校园卡 ›</a></div>
+<div class="tile"><svg class="art" viewBox="0 0 294 154" role="img" aria-label="对话气泡"><path d="M50 38Q50 18 70 18H182Q202 18 202 38V80Q202 100 182 100H100L66 120V100Q50 98 50 80Z" fill="#bbbfc7"/><path d="M113 74Q113 55 133 55H227Q247 55 247 74V108Q247 127 227 127H219V144L190 127H133Q113 127 113 108Z" fill="#212228"/><circle cx="153" cy="91" r="6" fill="white"/><circle cx="180" cy="91" r="6" fill="white"/><circle cx="207" cy="91" r="6" fill="white"/></svg><h3>校园联络</h3><p>把学校通知与小组讨论放在一起。</p><a href="app.html" class="">查看客户端 ›</a></div>
+<div class="tile"><svg class="art" viewBox="0 0 294 154" role="img" aria-label="模型信号波形"><rect x="25" y="76" width="6" height="4" rx="3" fill="#24262c"/><rect x="35" y="72.92177732362315" width="6" height="10.156445352753714" rx="3" fill="#24262c"/><rect x="45" y="63.030754608575634" width="6" height="29.938490782848728" rx="3" fill="#24262c"/><rect x="55" y="52.47614235835966" width="6" height="51.04771528328068" rx="3" fill="#24262c"/><rect x="65" y="53.17217377483897" width="6" height="49.655652450322066" rx="3" fill="#24262c"/><rect x="75" y="64.2000844022904" width="6" height="27.599831195419203" rx="3" fill="#24262c"/><rect x="85" y="68.61419830362239" width="6" height="18.77160339275523" rx="3" fill="#24262c"/><rect x="95" y="53.52590636651314" width="6" height="48.94818726697371" rx="3" fill="#24262c"/><rect x="105" y="29.08850868166313" width="6" height="97.82298263667374" rx="3" fill="#24262c"/><rect x="115" y="19.949144721280234" width="6" height="116.10171055743953" rx="3" fill="#24262c"/><rect x="125" y="36.44345285203478" width="6" height="83.11309429593044" rx="3" fill="#24262c"/><rect x="135" y="60.26954587624516" width="6" height="35.46090824750968" rx="3" fill="#24262c"/><rect x="145" y="64.01229982359419" width="6" height="27.97540035281163" rx="3" fill="#24262c"/><rect x="155" y="42.7599359394909" width="6" height="70.4801281210182" rx="3" fill="#24262c"/><rect x="165" y="20.14648566083872" width="6" height="115.70702867832256" rx="3" fill="#24262c"/><rect x="175" y="21.269702285922797" width="6" height="113.4605954281544" rx="3" fill="#24262c"/><rect x="185" y="44.595371737672785" width="6" height="66.80925652465443" rx="3" fill="#24262c"/><rect x="195" y="65.52330626373667" width="6" height="24.953387472526646" rx="3" fill="#24262c"/><rect x="205" y="65.65269286861275" width="6" height="24.69461426277452" rx="3" fill="#24262c"/><rect x="215" y="51.990150091612364" width="6" height="52.01969981677527" rx="3" fill="#24262c"/><rect x="225" y="45.0512224417875" width="6" height="65.897555116425" rx="3" fill="#24262c"/><rect x="235" y="53.567547479033294" width="6" height="48.86490504193341" rx="3" fill="#24262c"/><rect x="245" y="67.41772476984019" width="6" height="21.164550460319624" rx="3" fill="#24262c"/><rect x="255" y="74.32283270615923" width="6" height="7.354334587681546" rx="3" fill="#24262c"/><rect x="265" y="75.61893088678075" width="6" height="4.762138226438497" rx="3" fill="#24262c"/></svg><h3>离线问答</h3><p>在适配终端上，没网络也能查一个概念。</p><a href="model.html" class="">认识 HZK View 3 ›</a></div></div></div></section>
+<section class="dark">
+<div class="wrap split">
+<div class="lead"><h2>校园消息，分开看。</h2><p>先看学校通知，再回到小组讨论。</p>
+<div class="actions"><a href="download.html" class="btn">下载客户端</a><a href="app.html" class="">了解客户端 ›</a></div></div>
+<div class="preview" role="img" aria-label="客户端设计示意，两条虚构的校园消息"><small>界面示意 · 示例消息</small><h3>校园消息</h3>
+<div><small>校园通知　08:30</small>图书馆今天延长开放一小时。</div>
+<div><small>科创小组　10:15</small>周五的模型展示，带上你的设计稿。</div></div></div></section>
+<section class="center">
+<div class="wrap ">
+<div class="lead"><h2>接入奚仲通。</h2><p>先用本地数据验证界面，再向团队确认接口与权限。</p>
+<div class="actions"><a href="api.html" class="btn">准备接入</a><a href="sandbox.html" class="">试用本地演示 ›</a></div></div></div></section></main>
+<div role="status" id="toast" hidden></div><footer>
+<div class="foot">
+<div><a href="index.html" class="brand"><i class="mark" aria-hidden="true"></i>奚仲通</a><p>校园卡与校园应用</p></div>
+<div><b>产品</b><a href="card.html" class="">校园卡</a><a href="app.html" class="">客户端</a><a href="model.html" class="">HZK View 3</a></div>
+<div><b>选购</b><a href="shop.html" class="">选购</a><a href="devices.html" class="">适配机型</a><a href="compare.html" class="">方案对比</a></div>
+<div><b>开发者</b><a href="api.html" class="">API 接入</a><a href="sandbox.html" class="">本地演示</a><a href="download.html" class="">下载中心</a></div>
+<div><b>服务与团队</b><a href="help.html" class="">帮助中心</a><a href="contact.html" class="">联系我们</a><a href="about.html" class="">关于我们</a><a href="news.html" class="">团队动态</a></div></div>
+<div class="base wrap"><span>© 2016–2026 Yresr &amp; MZTN 第三视界™</span><a href="https://xizhongtong.mysxl.cn/" class="">奚仲通原站 ↗</a><a href="https://mztnhzk.github.io/xzt/" class="">国际版 ↗</a><a href="#top" class="">回到顶部 ↑</a></div></footer></body></html>
