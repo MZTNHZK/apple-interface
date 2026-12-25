@@ -1,59 +1,81 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>苹果官网的界面设计｜界面观察</title>
+<title>奚仲通｜校园卡与客户端</title>
+<meta name="description" content="了解奚仲通校园卡、HZK View 3 和适配机型，下载奚仲通 3.0 内测客户端，阅读团队文章。">
 <style>
-*{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;color:#1d1d1f;background:#fff;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-nav,article,footer{width:min(1080px,90%);margin:auto}header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(16px);z-index:2;border-bottom:1px solid #eee}
-nav,footer{display:flex;align-items:center;gap:24px}nav{height:64px;font-size:14px}nav strong{margin-right:auto;font-size:17px}strong:before{content:"";display:inline-block;width:14px;height:14px;background:#fa681d;border-radius:50%;margin-right:9px}
-a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}a:hover{color:#ae4100}a:focus-visible{outline:3px solid #126bc5;outline-offset:4px}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#f6f5f3;border-radius:30px;margin:32px 0 14px;padding:clamp(38px,6vw,80px) 6%}
-svg{position:absolute;right:0;bottom:0;width:48%;height:100%;z-index:-1}
-small,b{color:#a63b05;font:bold 13px/1.6 Arial,sans-serif;letter-spacing:2px}
-h1{font-size:clamp(42px,5.6vw,70px);line-height:1.15;letter-spacing:-.04em;margin:22px 0}
-.hero p{color:#565659;font-size:18px;margin:0 0 28px}
-.btn{display:inline-block;background:#1d1d1f;color:white;border-radius:50px;padding:11px 23px;text-decoration:none;font-size:14px}
-.btn:hover{background:#414143;color:white}
-section{display:grid;grid-template-columns:33% auto;gap:4%;padding:48px 6%;border-bottom:1px solid #dedede}
-h2{font-size:25px;line-height:1.4;margin:8px 0 0}section p{margin:0;color:#333338;font-size:18px;line-height:1.95}
-footer{flex-wrap:wrap;padding:38px 5% 60px;font-size:14px;color:#545456}footer a:last-child{margin-left:auto}
-@media(max-width:760px){nav,footer{gap:14px}.hero{padding:34px 7% 220px;border-radius:22px;margin-top:18px}.hero p{font-size:16px}svg{height:215px;width:100%}section{display:block;padding:30px 3%}section p{font-size:17px;margin-top:14px}footer{display:grid}footer a:last-child{margin:0}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .2s}svg{animation:appear .65s ease-out}@keyframes appear{from{opacity:0;transform:translateY(15px)}}}
-</style>
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;color:#191b20;background:#f5f5f7;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#065ecb;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,summary:focus-visible{outline:3px solid #ed8800;outline-offset:5px}
+header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(22px);z-index:5}nav,article,footer{width:min(1100px,90%);margin:auto}
+nav,.brand,.actions,footer,.links{display:flex;align-items:center;gap:26px}nav{height:60px;font-size:14px}nav a{color:inherit}.brand{gap:8px;margin-right:auto;font-weight:700;font-size:20px}
+.mark{display:inline-block;width:29px;height:29px;background:linear-gradient(145deg,#42d4ff,#0044e5);border-radius:9px;position:relative}
+.mark:before,.mark:after{content:"";position:absolute;background:white;inset:5px 12px;transform:skew(-32deg);border-radius:5px}.mark:after{transform:skew(32deg);opacity:.82}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;padding:11px 24px;background:#0066d4;color:white;font-weight:500}.btn:hover{background:#0059bc;text-decoration:none}nav .btn{padding:5px 17px}
+.hero{text-align:center;color:white;padding:clamp(50px,6vw,86px) 12px 26px;background:radial-gradient(ellipse 65% 48% at 50% 76%,#1958b3 0%,#0a2149 51%,transparent 92%),#030711;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.22;letter-spacing:-.035em}h1{font-size:clamp(44px,6vw,83px);margin:8px 0 12px}.hero>p{font-size:clamp(18px,2vw,25px);color:#d9e4fa}.eyebrow{color:#79c7ff;font-weight:600;letter-spacing:.16em;font-size:13px}
+.actions{justify-content:center;margin:25px 0 0;gap:16px}.hero .btn{background:#1378ed}.hero .btn:hover{background:#085dbf}.hero .ghost{background:transparent;border:1px solid #72bbff;color:#92d1ff}
+figure{margin:52px auto 0;width:min(740px,86vw);font-size:min(1vw,8.6px)}
+.device{position:relative;transform:rotate(-5deg);background:linear-gradient(155deg,#495160,#f8fdff 14%,#606c82 35%,#c4cfdf 66%,#48526a 85%,white);padding:.6em;border-radius:6.6em;box-shadow:0 .9em .2em #364057,0 1.2em .2em #12192b,0 4em 6em #0008}
+.screen{position:relative;aspect-ratio:2.12;background:#122064;border:1.1em solid #070910;border-radius:6.1em;overflow:hidden;text-align:left}
+.screen svg{position:absolute;width:100%;height:100%}.screen:after{content:"";position:absolute;left:1.5%;top:48%;width:1.6em;height:1.6em;border-radius:50%;background:#080e19;box-shadow:inset 0 0 0 .4em black}
+.pass{position:absolute;inset:12% 8%;display:flex;flex-direction:column;align-items:start;line-height:1.3;text-shadow:0 2px 12px #08174e55}.pass strong{font-size:3em;letter-spacing:.06em}.pass span{font-size:1.6em;letter-spacing:.22em;margin-top:.5em}.pass b{margin-top:auto;font-size:4em}.pass i{position:absolute;right:0;top:0;font-size:3.4em;font-style:normal}
+figcaption{margin-top:5.5em;color:#b7c6e2;font-size:12px}
+article{padding:78px 0}h2{font-size:clamp(32px,4vw,52px)}.lead{color:#5c606b;font-size:19px;margin:14px 0 30px;max-width:710px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile,details{background:white;border-radius:26px;padding:34px}.tile b{display:block;color:#065ecb;font-size:clamp(28px,3.15vw,42px);letter-spacing:-.04em;line-height:1.25;margin-bottom:42px}
+h3{font-size:23px;margin-bottom:12px}.tile p,details p,.story p{color:#585e69}.tile a{display:inline-block;margin-top:16px}
+details{margin-top:16px;padding:22px 32px}summary{font-weight:600;cursor:pointer}details p{margin-top:12px}
+.download{text-align:center;background:linear-gradient(155deg,#e3f6ff,#f5f9ff 52%,#dce6ff);padding:74px 20px}.icon{width:84px;height:84px;border-radius:22px;box-shadow:0 16px 32px #206ddd30;margin-bottom:22px}.icon:after,.icon:before{inset:16px 35px}.download p{margin:15px 0;color:#404958}
+.story{display:block;padding:26px 0;border-bottom:1px solid #d4d7dd;color:inherit}.story:hover{color:#065ecb;text-decoration:none}.story:after{content:"↗";float:right;margin-top:-46px;font-size:24px}.story h3{margin:6px 38px 0 0}.story p{font-size:14px}#news h2{margin-bottom:16px}
+.links,footer{flex-wrap:wrap;font-size:14px;gap:18px}.links{margin-top:32px}footer{padding:24px 0 44px;border-top:1px solid #d4d7dd;color:#555e69}footer span{margin-right:auto}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.tile b{margin-bottom:18px}article{padding:52px 0}.links{gap:14px}.tile{padding:28px}nav{gap:16px}.brand{font-size:18px}nav .wide{display:none}.actions{font-size:15px}.btn{padding:10px 19px}figure{margin-top:43px}figcaption{margin-top:38px}.hero{padding-bottom:21px}.story h3{font-size:19px}.lead{font-size:17px}footer span{width:100%}}
+@media(max-width:410px){nav{gap:13px}nav .btn{padding:6px 12px}.brand{gap:5px}.mark:not(.icon){width:24px;height:24px}.mark:not(.icon):after,.mark:not(.icon):before{inset:4px 10px}.actions{gap:12px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.tile{transition:transform .25s,background .25s}.tile:hover,.btn:hover{transform:translateY(-3px)}.device{animation:rise .9s ease-out}@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(0)}}}
+</style></head>
 <body id="top">
-<header><nav aria-label="文章导航"><strong>界面观察</strong><a href="#read">正文</a><a href="#ref">参考资料</a></nav></header>
-<main><article>
-<div class="hero">
-<small>DESIGN NOTES ／ 01</small>
-<h1>苹果官网的<br>界面设计</h1>
-<p>几行字，如何讲清一款产品？</p>
-<a class="btn" href="#read">开始阅读　↓</a>
-<svg viewBox="0 0 500 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<header><nav aria-label="主要导航"><a class="brand" href="#top"><i class="mark"></i>奚仲通</a><a href="#card">校园卡</a><a href="#news">动态</a><a class="wide" href="https://xizhongtong.mysxl.cn/#_4">加入我们</a><a class="wide" href="https://mztnhzk.github.io/xzt/" lang="en">English</a><a class="btn" href="#download">下载</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">XIZHONGTONG</div><h1>奚仲通校园卡</h1>
+<p>刷卡、联络、学习，一台就够。</p>
+<div class="actions"><a class="btn" href="#card">进一步了解</a><a class="btn ghost" href="https://xizhongtong.mysxl.cn/#_2">前往商店 ↗</a></div>
+<figure><div class="device"><div class="screen" aria-hidden="true">
+<svg viewBox="0 0 840 400" preserveAspectRatio="none">
 <defs>
-<linearGradient id="metal" x2=".8" y2=".9"><stop stop-color="#ffd5ab"/><stop offset=".28" stop-color="#ff9444"/><stop offset=".7" stop-color="#ee5d0f"/><stop offset="1" stop-color="#ae3406"/></linearGradient>
-<linearGradient id="rim" x2=".5" y2="1"><stop stop-color="#ffebcd"/><stop offset=".4" stop-color="#cb4805"/><stop offset=".76" stop-color="#ffb476"/><stop offset="1" stop-color="#822500"/></linearGradient>
-<radialGradient id="glass" cx=".35" cy=".25"><stop stop-color="#6375a8"/><stop offset=".27" stop-color="#26334e"/><stop offset=".65" stop-color="#090d19"/><stop offset="1" stop-color="#191b24"/></radialGradient>
-<filter id="shade" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="7" stdDeviation="6" flood-color="#541900" flood-opacity=".42"/></filter>
-<g id="lens" filter="url(#shade)">
-<circle r="60" fill="url(#rim)" stroke="#ffbd89" stroke-width="2"/><circle r="55" fill="#08090b"/><circle r="50" fill="url(#glass)" stroke="#444" stroke-width="2"/><circle r="35" stroke="#343442" stroke-width="2" fill="#080a10"/><circle r="24" fill="url(#glass)"/><circle r="13" fill="#080811"/><ellipse cx="-9" cy="-11" rx="7" ry="4" fill="#92bcff" opacity=".6"/><circle cx="12" cy="11" r="4" fill="#7964da" opacity=".6"/></g>
+<linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#061546"/><stop offset=".6" stop-color="#2363dd"/><stop offset="1" stop-color="#91f2ff"/></linearGradient>
+<linearGradient id="hill" x2=".8" y2=".9"><stop stop-color="#a5faff"/><stop offset=".45" stop-color="#34bfff"/><stop offset="1" stop-color="#0850de"/></linearGradient>
+<linearGradient id="ink" x2=".8" y2=".3"><stop stop-color="#05153a"/><stop offset=".8" stop-color="#102ab7"/><stop offset="1" stop-color="#177dff"/></linearGradient>
 </defs>
-<g transform="translate(44 164) rotate(-18)">
-<rect width="419" height="780" rx="82" fill="url(#rim)" stroke="#b04814" stroke-width="2"/>
-<rect x="7" y="5" width="405" height="770" rx="77" fill="url(#metal)" stroke="#ffcc99" stroke-width="2"/>
-<rect x="20" y="20" width="378" height="282" rx="66" fill="url(#metal)" filter="url(#shade)" stroke="#ffbe81" stroke-width="3"/>
-<use href="#lens" x="100" y="93"/><use href="#lens" x="100" y="228"/><use href="#lens" x="220" y="160"/>
-<circle cx="338" cy="81" r="26" fill="#ffefd6" stroke="url(#rim)" stroke-width="5"/><circle cx="338" cy="240" r="26" fill="#292428" stroke="url(#rim)" stroke-width="4"/><circle cx="338" cy="160" r="6" fill="#482718"/>
-</g></svg>
+<path fill="url(#sky)" d="M0 0H840V400H0Z"/>
+<circle cx="557" cy="163" r="116" fill="#efffff"/><circle cx="557" cy="163" r="137" fill="none" stroke="#fff" opacity=".3"/>
+<path fill="url(#hill)" d="M0 168Q130 110 316 215T660 166Q755 69 840 84V400H0Z"/>
+<path fill="url(#ink)" d="M0 228C235 55 389 480 672 210Q776 117 840 137V400H0Z"/>
+<path fill="url(#hill)" d="M0 347C240 131 430 463 840 215V400H0Z"/>
+<path fill="url(#ink)" d="M0 271Q128 215 321 327T840 295V400H0Z"/>
+</svg>
+<div class="pass"><strong>奚仲通</strong><span>CAMPUS PASS</span><b>校园卡</b><i>◖ )))</i></div>
+</div></div><figcaption>校园卡终端设计示意图，实际外观因机型而异</figcaption></figure>
+</section>
+<article id="card">
+<h2>旧手机，新用途。</h2>
+<p class="lead">奚仲通基于安卓系统重新设计校园卡终端。刷卡时识别身份，需要时联系家人，学习中遇到问题，还能在设备上离线提问。</p>
+<div class="grid">
+<section class="tile"><b>NFC</b><h3>靠近，刷卡。</h3><p>系统在后台保持刷卡服务。原站公布的刷卡响应时间低于 300 毫秒。</p></section>
+<section class="tile"><b>50 Hz</b><h3>留意意外跌倒。</h3><p>传感器每秒采集 50 次运动数据，帮助识别跌倒迹象。检测结果仅供辅助判断。</p></section>
+<section class="tile"><b>HZK View 3</b><h3>离线也能问。</h3><p>模型直接在终端上运行，没有网络时也能使用问答功能。</p><a href="https://xizhongtong.mysxl.cn/blog/hzk-view-3">阅读技术报告 ↗</a></section>
 </div>
-<section id="read"><div><b>01</b><h2>留白让细节说话</h2></div>
-<p>在苹果官网，读者往往先看见产品，再读到它的名字。大幅高清图片居中铺开，镜头边缘的反光、机身的厚度和材质都能直接看清。页面以黑白灰为底，只用机身或屏幕的颜色点缀。大面积留白隔开相邻产品，让视线有落点。这种极简主义对选图要求很高，一张侧视图就要能说明产品薄在哪里。</p></section>
-<section><div><b>02</b><h2>一句话给出比较依据</h2></div>
-<p>奚仲通首页用一段长文同时介绍校园卡终端的功能、技术指标和适配机型。相比之下，苹果首页介绍 iPad 时，用两行字突出芯片和存储容量的变化。San Francisco 风格的无衬线字体搭配中文黑体，字号和字重依次区分产品名、卖点与操作入口。模块化布局让各张信息卡片沿用同一顺序，读者扫视相同位置就能比较。文案虽少，能辅助判断的信息密度却很高。</p></section>
-<section><div><b>03</b><h2>滚动控制讲解节奏</h2></div>
-<p>进入产品页，固定在顶部的导航用简洁菜单保留概览、规格和购买入口。向下滚动时，画面从整机逐渐推近到镜头，再展示拍摄样张。渐进式动效把硬件变化和实际效果串成一段叙事。圆角按钮用实心与描边区分操作，悬停时只需轻微变色，反馈清楚，也不抢画面的注意力。</p></section>
-<section><div><b>04</b><h2>小屏上保留阅读顺序</h2></div>
-<p>响应式适配把并排卡片改成单列，重新裁切图片，保留关键细节。检验这套设计的可读性与无障碍体验，可以放大文字、只用键盘浏览，再开启“减少动态效果”。如果焦点依然清楚，文字对比充足，静态图和替代文本也能讲清卖点，叙事才经得起不同的阅读方式。</p></section>
+<details><summary>哪些手机可以用作校园卡？</summary><p>原站列出的适配机型包括一加 5T、三星 S9、LG V30、红米 10A 和红米 9A。请先向客服确认具体设备版本和改造方式。</p></details>
+<details><summary>如何选购校园卡终端？</summary><p>前往<a href="https://xizhongtong.mysxl.cn/#_2">奚仲通原站商店</a>查看颜色、价格和预购状态。发货时间以商店最新说明为准。</p></details>
+</article>
+<section class="download" id="download"><i class="mark icon"></i>
+<h2>下载奚仲通</h2><p>客户端 3.0 内测版，适用于手机等便携设备。<br>校园卡终端系统 Xz.s OS 需另行获取。</p>
+<div class="actions"><a class="btn" href="https://1846691927.share.123pan.cn/123pan/0qsVTd-46FXH">前往 123 云盘下载 ↗</a><a href="https://work.weixin.qq.com/kfid/kfc88c2e65dad02bf74">联系客服 ↗</a></div>
+</section>
+<article id="news"><h2>团队动态</h2>
+<a class="story" href="https://xizhongtong.mysxl.cn/blog/hzk-view-3"><p>2026.08.30　技术报告</p><h3>关于 HZK View 3 模型说明</h3></a>
+<a class="story" href="https://xizhongtong.mysxl.cn/blog/yresr-mztn-xizhongtong"><p>2026.04.21　团队公告</p><h3>从社交痛点到功能创新，奚仲通的软件开发历程</h3></a>
+<div class="links"><a href="https://xizhongtong.mysxl.cn/#_3">全部文章 ↗</a><a href="https://xizhongtong.mysxl.cn/#_4">加入我们 ↗</a><a href="https://xizhongtongapi.mysxl.cn/">API 开放平台 ↗</a><a href="https://xizhongtong.mysxl.cn/#_6">更多相关链接 ↗</a><a href="https://mztnhzk.github.io/xzt/">国际版 ↗</a></div>
 </article></main>
-<footer id="ref"><span>参考资料</span><a href="https://xizhongtong.mysxl.cn/">奚仲通在线网页 · 校园卡产品介绍 ↗</a><a href="https://www.apple.com.cn/">分析对象 · 苹果中国官网 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+<footer><span>© 2016–2026 Yresr &amp; MZTN 第三视界™</span><a href="mailto:MZTNHZK@outlook.com">MZTNHZK@outlook.com</a><a href="https://xizhongtong.mysxl.cn/">原站</a><a href="#top">回到顶部 ↑</a></footer>
 </body></html>
